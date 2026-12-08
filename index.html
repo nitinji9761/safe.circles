@@ -151,23 +151,31 @@
       background: rgba(74, 222, 128, 0.22);
       border-color: #4ade80;
     }
+    #dock-home-btn {
+      border-color: rgba(147, 197, 253, 0.78);
+      color: #dbeafe;
+    }
+    #dock-home-btn:hover:not(:disabled) {
+      background: rgba(59, 130, 246, 0.24);
+      border-color: #60a5fa;
+    }
 
-    /* Creator Name Chooser Popover */
+    /* Creator Name Chooser Popover (Home Screen) */
     #creator-picker {
       position: absolute;
-      bottom: clamp(54px, 8.8vh, 72px);
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(-50%, -50%);
       background: #1e1a24;
       border: 2px solid #fbbf24;
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 12px 14px;
       display: none;
       flex-direction: column;
       gap: 6px;
-      min-width: 210px;
+      min-width: 220px;
       z-index: 25;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
     }
     #creator-picker.open {
       display: flex;
@@ -178,7 +186,7 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: #fbbf24;
-      padding: 0 4px 4px;
+      padding: 0 4px 6px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .creator-choice-btn {
@@ -343,14 +351,85 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .level-options {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+
+    /* 1 to 10000 Level Selector Styles */
+    .level-browser {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
+    .level-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .level-display-box {
+      min-width: 165px;
+      background: rgba(15, 13, 20, 0.85);
+      border: 2px solid #fbbf24;
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+    .level-display-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fde68a;
+    }
+    .level-display-status {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .level-display-status.unlocked {
+      color: #4ade80;
+    }
+    .level-display-status.locked {
+      color: #f87171;
+    }
+    .level-jump-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .level-jump-input {
+      width: 110px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(251, 191, 36, 0.6);
+      background: #141218;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+      outline: none;
+    }
+    .mini-btn {
+      background: rgba(251, 191, 36, 0.18);
+      border: 1.5px solid #fbbf24;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mini-btn:hover {
+      background: rgba(251, 191, 36, 0.3);
+    }
+    .level-meta-info {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
     .mode-option {
       background: rgba(255, 255, 255, 0.06);
       border: 2px solid rgba(255, 255, 255, 0.16);
@@ -387,7 +466,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
       padding: 12px 14px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       text-align: left;
     }
     .speed-header {
@@ -423,6 +502,15 @@
     .overlay.hidden {
       display: none;
     }
+
+    /* Top-Right Corner Coin Button on Creator Home Page */
+    .home-top-coin-wrap {
+      position: absolute;
+      top: clamp(10px, 1.8vh, 16px);
+      right: clamp(10px, 1.8vw, 18px);
+      z-index: 15;
+    }
+
     .overlay h1 {
       font-size: clamp(20px, 3.4vw, 34px);
       margin-bottom: 4px;
@@ -435,7 +523,7 @@
       border: 1px solid rgba(251, 191, 36, 0.42);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       font-weight: 700;
     }
 
@@ -445,7 +533,7 @@
       align-items: center;
       justify-content: center;
       gap: clamp(12px, 3.5vw, 28px);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .nav-symbol-btn {
       width: clamp(44px, 7vw, 56px);
@@ -501,14 +589,14 @@
       margin-top: 2px;
     }
 
-    /* Chhote-Chhote 4 Icons Niche */
+    /* Creator Home Icons Row (Start | Settings | Creator | Level) */
     .home-small-icons {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .small-icon-btn {
       background: rgba(255, 255, 255, 0.08);
@@ -534,6 +622,12 @@
       border-color: #fde68a;
       color: #111;
     }
+    .small-icon-btn.coin-btn {
+      background: rgba(250, 204, 21, 0.18);
+      border-color: rgba(250, 204, 21, 0.9);
+      color: #fef08a;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
 
     .overlay p {
       max-width: 560px;
@@ -545,13 +639,13 @@
     .rules-list {
       text-align: left;
       background: rgba(255, 255, 255, 0.06);
-      padding: clamp(8px, 1.6vw, 12px) clamp(12px, 2vw, 16px);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 10px 14px;
       border-radius: 10px;
-      font-size: clamp(11.5px, 1.45vw, 13px);
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.55;
       color: #cbd5e1;
-      max-width: 560px;
-      width: 100%;
+      margin-bottom: 16px;
     }
     .btn-row {
       display: flex;
@@ -589,7 +683,7 @@
         order: 3;
         width: 100%;
       }
-      .control-options, .level-options {
+      .control-options {
         grid-template-columns: 1fr;
       }
       .dock-icon-btn span.btn-text {
@@ -607,12 +701,12 @@
     <canvas id="gameCanvas"></canvas>
 
     <div id="hud">
-      <div class="hud-box" id="circles-hud">Circles: 45</div>
+      <div class="hud-box" id="circles-hud">L1 • Circles: 25</div>
       <div id="phase-banner">Ready</div>
-      <div class="hud-box" id="alive-count">Alive: 50 / 50</div>
+      <div class="hud-box" id="alive-count">Alive: 30 / 30</div>
     </div>
 
-    <!-- Creator Name Chooser Popover -->
+    <!-- Creator Name Chooser Popover (Home Screen) -->
     <div id="creator-picker">
       <div class="creator-picker-title">Creator Naam Chunein</div>
       <button class="creator-choice-btn selected" data-creator="allu">
@@ -632,13 +726,10 @@
       </button>
     </div>
 
-    <!-- Ground Ke Niche Dock: Creator | Settings | Stop | Start -->
+    <!-- Ground Ke Niche Dock: Home | Stop | Start -->
     <div id="bottom-dock">
-      <button class="dock-icon-btn" id="creator-icon-btn" title="Creator Choose Karein">
-        🎭 <span class="btn-text" id="active-creator-text">Allu Arjun</span>
-      </button>
-      <button class="dock-icon-btn" id="settings-btn" title="Settings">
-        ⚙️ <span class="btn-text">Settings</span>
+      <button class="dock-icon-btn" id="dock-home-btn" title="Creator Home Page Par Jaayein">
+        🏠 <span class="btn-text">Home</span>
       </button>
       <button class="dock-icon-btn" id="stop-game-btn" title="Game Wahi Stop Karein" disabled>
         ⏹️ <span class="btn-text">Stop</span>
@@ -666,30 +757,48 @@
       <div id="floating-knob"></div>
     </div>
 
-    <!-- Level Selector Modal -->
+    <!-- Level Selector Modal (1 to 10000) -->
     <div class="modal-backdrop" id="level-modal">
       <div class="modal-card">
-        <h2>🏆 Level Chunein</h2>
-        <p class="sub">Apna level select karein (Current: <b id="current-level-label">Level 1 - Easy</b>)</p>
-        <div class="level-options">
-          <button class="mode-option selected" data-level="1">
-            🌱 Level 1
-            <span class="desc">Easy Bots</span>
-          </button>
-          <button class="mode-option" data-level="2">
-            ⚡ Level 2
-            <span class="desc">Medium Bots</span>
-          </button>
-          <button class="mode-option" data-level="3">
-            🔥 Level 3
-            <span class="desc">Hard Bots</span>
-          </button>
+        <h2>🏆 Level Chunein (1 - 10000)</h2>
+        <p class="sub">
+          Selected: <b id="current-level-label">Level 1</b> • Unlocked: <b id="unlocked-max-label">1 / 10000</b>
+        </p>
+
+        <div class="level-browser">
+          <div class="level-step-row">
+            <button class="nav-symbol-btn" id="prev-level-btn" title="Pichhla Level">◀️</button>
+            <div class="level-display-box">
+              <div class="level-display-num" id="browse-level-num">Level 1</div>
+              <div class="level-display-status unlocked" id="browse-level-status">🔓 Unlocked</div>
+            </div>
+            <button class="nav-symbol-btn" id="next-level-btn" title="Agla Level">▶️</button>
+          </div>
+
+          <div class="level-jump-row">
+            <input
+              type="number"
+              id="jump-level-input"
+              class="level-jump-input"
+              min="1"
+              max="10000"
+              value="1"
+              placeholder="1-10000"
+            />
+            <button class="mini-btn" id="jump-level-btn">Go</button>
+            <button class="mini-btn" id="jump-latest-btn">Latest Unlocked</button>
+          </div>
         </div>
+
+        <div class="level-meta-info" id="level-difficulty-text">
+          Ground: Wooden Tiles • Bot Speed Bonus: +0 px/s • 5 circles round mein Winner banne par +50 coins milenge.
+        </div>
+
         <button class="action-btn" id="close-level-btn">Done</button>
       </div>
     </div>
 
-    <!-- Settings Modal -->
+    <!-- Settings Modal (Controls, Speed & Rules 1, 2, 3) -->
     <div class="modal-backdrop" id="settings-modal">
       <div class="modal-card">
         <h2>⚙️ Game Settings</h2>
@@ -721,15 +830,28 @@
           <input type="range" id="you-speed-slider" min="160" max="420" step="5" value="255" />
         </div>
 
+        <div class="rules-list">
+          <div>1. <b>30 Toys &amp; 1 se 10,000 Levels:</b> Har match mein 30 toys (YOU + 29 bots) honge aur har naye level ka ground badlega.</div>
+          <div>2. <b>Circle Sequence:</b> 25 → 20 → 15 → 10 → <b>5</b> circles tak 5-5 ghatenge.</div>
+          <div>3. <b>5 Circles = Winner (+50 Coins):</b> 5 circles round mein Winner banne par <b>50 coins</b> milenge aur agla level unlock hoga.</div>
+        </div>
+
         <button class="action-btn" id="close-settings-btn">Done</button>
       </div>
     </div>
 
     <!-- Home / Creator Page (Sabse Pehle Khulega) -->
     <div class="overlay" id="home-screen">
-      <h1>50 Toys - Circle Survival</h1>
+      <!-- Top-Right Corner Coin Button -->
+      <div class="home-top-coin-wrap">
+        <button class="small-icon-btn coin-btn" id="home-coin-btn" title="Aapke Total Coins (Har Winner Par +50 Coin)">
+          🪙 <span id="home-coin-count">0</span> <span>Coin</span>
+        </button>
+      </div>
+
+      <h1>Circle Survival</h1>
       <div class="home-subtitle">
-        Creator Statue • <span id="home-level-badge">Level 1 - Easy</span>
+        Creator Statue • <span id="home-level-badge">Level 1 (🔓 1/10000)</span>
       </div>
 
       <!-- Left & Right Symbol Ke Saath Creator Statue -->
@@ -743,7 +865,7 @@
         <button class="nav-symbol-btn" id="next-creator-symbol" title="Agla Creator">▶️</button>
       </div>
 
-      <!-- Chhote-Chhote 4 Icons Niche: Start | Settings | Creator | Level -->
+      <!-- Creator Home Icons: Start | Settings | Creator | Level -->
       <div class="home-small-icons">
         <button class="small-icon-btn start-small" id="home-start-icon" title="Room Ground Page Kholein">
           ▶️ <span>Start</span>
@@ -754,15 +876,9 @@
         <button class="small-icon-btn" id="home-creator-icon" title="Creator List">
           🎭 <span>Creator</span>
         </button>
-        <button class="small-icon-btn" id="home-level-icon" title="Level Chunein">
+        <button class="small-icon-btn" id="home-level-icon" title="Level Chunein (1-10000)">
           🏆 <span>Level</span>
         </button>
-      </div>
-
-      <div class="rules-list">
-        <div>1. <b>Creator Statue:</b> Left (◀️) aur Right (▶️) symbol se apna creator statue chunein, phir <b>Start</b> dabakar Room Ground mein jayein.</div>
-        <div>2. <b>Circle Sequence:</b> Shuru mein 45 circles, phir 5-5 karke ghatenge (45 → 40 → 35 → 30 → 25 → 20 → 15 → 10 → <b>5</b>), uske baad <b>5 → 4 → 3 → 2 → 1</b> honge.</div>
-        <div>3. <b>1 Circle = Sirf 1 Insaan:</b> Har circle 5 sec tak dikhega. Jo sabse pehle andar jayega woh circle usi ka hoga, baaki sab <b>Out</b> honge.</div>
       </div>
     </div>
 
@@ -771,13 +887,13 @@
       <h1 id="end-title">Out!</h1>
       <p id="end-msg">Aap kisi khali circle mein nahi pahunch paaye!</p>
       <div class="btn-row">
-        <button class="action-btn secondary" id="back-home-btn">🎭 Creator Home</button>
+        <button class="action-btn secondary" id="back-home-btn">🏠 Home</button>
         <button class="action-btn secondary" id="open-settings-end-btn">⚙️ Settings</button>
+        <button class="action-btn" id="next-level-end-btn" style="display:none;">➡️ Agla Level</button>
         <button class="action-btn" id="restart-btn">Play Again</button>
       </div>
     </div>
   </div>
-
   <script>
     const wrapper = document.getElementById('game-wrapper');
     const canvas = document.getElementById('gameCanvas');
@@ -795,15 +911,22 @@
     const endScreen = document.getElementById('end-screen');
     const endTitle = document.getElementById('end-title');
     const endMsg = document.getElementById('end-msg');
+    const nextLevelEndBtn = document.getElementById('next-level-end-btn');
 
+    const dockHomeBtn = document.getElementById('dock-home-btn');
     const creatorPicker = document.getElementById('creator-picker');
-    const creatorIconBtn = document.getElementById('creator-icon-btn');
-    const activeCreatorText = document.getElementById('active-creator-text');
     const stopGameBtn = document.getElementById('stop-game-btn');
     const startDockBtn = document.getElementById('start-dock-btn');
+    const homeCoinBtn = document.getElementById('home-coin-btn');
+    const homeCoinCountEl = document.getElementById('home-coin-count');
 
     const levelModal = document.getElementById('level-modal');
     const currentLevelLabel = document.getElementById('current-level-label');
+    const unlockedMaxLabel = document.getElementById('unlocked-max-label');
+    const browseLevelNumEl = document.getElementById('browse-level-num');
+    const browseLevelStatusEl = document.getElementById('browse-level-status');
+    const jumpLevelInput = document.getElementById('jump-level-input');
+    const levelDifficultyText = document.getElementById('level-difficulty-text');
     const homeLevelBadge = document.getElementById('home-level-badge');
 
     const settingsModal = document.getElementById('settings-modal');
@@ -829,6 +952,92 @@
       top: 92,
       bottom: 522
     };
+
+    const GROUND_THEMES = [
+      {
+        name: 'Wooden Tiles',
+        wallTop: '#e7dcc8',
+        baseboard: '#8b5a2b',
+        wallSide: '#cbbba0',
+        tileA: '#c69c6d',
+        tileB: '#b88b58',
+        gridLine: 'rgba(92, 60, 30, 0.25)',
+        carpetFill: 'rgba(153, 27, 27, 0.2)',
+        carpetStroke: 'rgba(217, 119, 6, 0.45)',
+        underGround: '#241810',
+        pattern: 'grid'
+      },
+      {
+        name: 'Marble Slate',
+        wallTop: '#dbeafe',
+        baseboard: '#334155',
+        wallSide: '#cbd5e1',
+        tileA: '#94a3b8',
+        tileB: '#78889e',
+        gridLine: 'rgba(30, 41, 59, 0.28)',
+        carpetFill: 'rgba(30, 64, 175, 0.2)',
+        carpetStroke: 'rgba(96, 165, 250, 0.5)',
+        underGround: '#0f172a',
+        pattern: 'checker'
+      },
+      {
+        name: 'Terracotta Stone',
+        wallTop: '#ffedd5',
+        baseboard: '#9a3412',
+        wallSide: '#fed7aa',
+        tileA: '#c25934',
+        tileB: '#a84725',
+        gridLine: 'rgba(67, 20, 7, 0.28)',
+        carpetFill: 'rgba(124, 45, 18, 0.24)',
+        carpetStroke: 'rgba(251, 146, 60, 0.5)',
+        underGround: '#291108',
+        pattern: 'brick'
+      },
+      {
+        name: 'Emerald Turf',
+        wallTop: '#dcfce7',
+        baseboard: '#166534',
+        wallSide: '#bbf7d0',
+        tileA: '#2f855a',
+        tileB: '#276749',
+        gridLine: 'rgba(20, 83, 45, 0.25)',
+        carpetFill: 'rgba(254, 240, 138, 0.16)',
+        carpetStroke: 'rgba(134, 239, 172, 0.48)',
+        underGround: '#052e16',
+        pattern: 'turf'
+      },
+      {
+        name: 'Royal Sand',
+        wallTop: '#fef3c7',
+        baseboard: '#92400e',
+        wallSide: '#fde68a',
+        tileA: '#dfb66b',
+        tileB: '#cfa255',
+        gridLine: 'rgba(120, 53, 15, 0.26)',
+        carpetFill: 'rgba(146, 64, 14, 0.22)',
+        carpetStroke: 'rgba(251, 191, 36, 0.52)',
+        underGround: '#271707',
+        pattern: 'sand'
+      },
+      {
+        name: 'Midnight Slate',
+        wallTop: '#312e81',
+        baseboard: '#1e1b4b',
+        wallSide: '#3730a3',
+        tileA: '#334155',
+        tileB: '#283548',
+        gridLine: 'rgba(148, 163, 184, 0.22)',
+        carpetFill: 'rgba(139, 92, 246, 0.2)',
+        carpetStroke: 'rgba(196, 181, 253, 0.5)',
+        underGround: '#090d16',
+        pattern: 'grid'
+      }
+    ];
+
+    function getLevelGroundTheme(lvl) {
+      const safeLvl = Math.max(1, Math.floor(lvl));
+      return GROUND_THEMES[(safeLvl - 1) % GROUND_THEMES.length];
+    }
 
     function computeDynamicDimensions(rect) {
       const prevRoom = { ...ROOM };
@@ -906,10 +1115,15 @@
     window.addEventListener('resize', resizeCanvas);
     window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
 
-    const CIRCLE_SEQUENCE = [45, 40, 35, 30, 25, 20, 15, 10, 5, 4, 3, 2, 1];
+    // 25 -> 20 -> 15 -> 10 -> 5 sequence
+    const CIRCLE_SEQUENCE = [25, 20, 15, 10, 5];
     const CIRCLE_VISIBLE_TIME = 5;
     const CIRCLE_HIDDEN_TIME = 10;
-    const TOTAL_PLAYERS = 50;
+    const TOTAL_PLAYERS = 30;
+    const MAX_LEVEL = 10000;
+    const WINNER_COIN_REWARD = 50;
+    const UNLOCK_STORAGE_KEY = 'safe_circle_unlocked_level_v1';
+    const COINS_STORAGE_KEY = 'safe_circle_coins_v1';
 
     let gameState = 'home';
     let phase = 'waiting';
@@ -921,31 +1135,141 @@
     let particles = [];
     let lastTimestamp = 0;
 
-    // Level Configuration
-    let selectedLevel = 1;
-    const levelConfig = {
-      1: { name: 'Level 1 - Easy', short: 'Level 1', botMin: 155, botMax: 215 },
-      2: { name: 'Level 2 - Medium', short: 'Level 2', botMin: 185, botMax: 250 },
-      3: { name: 'Level 3 - Hard', short: 'Level 3', botMin: 215, botMax: 290 }
-    };
-
-    function setLevel(lvl) {
-      selectedLevel = Number(lvl) || 1;
-      const cfg = levelConfig[selectedLevel] || levelConfig[1];
-      currentLevelLabel.textContent = cfg.name;
-      homeLevelBadge.textContent = cfg.name;
-
-      document.querySelectorAll('#level-modal .mode-option').forEach(btn => {
-        btn.classList.toggle('selected', Number(btn.dataset.level) === selectedLevel);
-      });
+    function loadCoins() {
+      try {
+        const saved = Number(localStorage.getItem(COINS_STORAGE_KEY));
+        if (Number.isFinite(saved) && saved >= 0) {
+          return Math.floor(saved);
+        }
+      } catch (e) {}
+      return 0;
     }
 
-    document.querySelectorAll('#level-modal .mode-option').forEach(btn => {
-      btn.addEventListener('click', () => setLevel(btn.dataset.level));
+    function saveCoins(val) {
+      try {
+        localStorage.setItem(COINS_STORAGE_KEY, String(Math.max(0, Math.floor(val))));
+      } catch (e) {}
+    }
+
+    let coins = loadCoins();
+
+    function syncCoinUI() {
+      homeCoinCountEl.textContent = String(coins);
+    }
+
+    function addCoins(amount) {
+      coins += amount;
+      saveCoins(coins);
+      syncCoinUI();
+    }
+
+    homeCoinBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      alert(`🪙 Total Coins: ${coins}\n5 circles round mein Winner banne par +${WINNER_COIN_REWARD} coins milte hain.`);
+    });
+
+    function loadUnlockedLevel() {
+      try {
+        const saved = Number(localStorage.getItem(UNLOCK_STORAGE_KEY));
+        if (Number.isFinite(saved) && saved >= 1 && saved <= MAX_LEVEL) {
+          return Math.floor(saved);
+        }
+      } catch (e) {}
+      return 1;
+    }
+
+    function saveUnlockedLevel(lvl) {
+      try {
+        localStorage.setItem(UNLOCK_STORAGE_KEY, String(lvl));
+      } catch (e) {}
+    }
+
+    let unlockedLevel = loadUnlockedLevel();
+    let selectedLevel = Math.min(unlockedLevel, MAX_LEVEL);
+    let browsedLevel = selectedLevel;
+
+    function getLevelBotSpeeds(lvl) {
+      const bonus = Math.min(135, Math.log10(lvl + 9) * 34 + (lvl - 1) * 0.012);
+      return {
+        botMin: 155 + bonus,
+        botMax: 215 + bonus * 1.15,
+        bonusRounded: Math.round(bonus)
+      };
+    }
+
+    function syncLevelUI() {
+      currentLevelLabel.textContent = `Level ${selectedLevel}`;
+      unlockedMaxLabel.textContent = `${unlockedLevel} / ${MAX_LEVEL}`;
+      homeLevelBadge.textContent = `Level ${selectedLevel} (🔓 ${unlockedLevel}/${MAX_LEVEL})`;
+
+      browseLevelNumEl.textContent = `Level ${browsedLevel}`;
+      const isUnlocked = browsedLevel <= unlockedLevel;
+      if (browsedLevel === selectedLevel && isUnlocked) {
+        browseLevelStatusEl.textContent = '✅ Selected (Unlocked)';
+        browseLevelStatusEl.className = 'level-display-status unlocked';
+      } else if (isUnlocked) {
+        browseLevelStatusEl.textContent = '🔓 Unlocked';
+        browseLevelStatusEl.className = 'level-display-status unlocked';
+      } else {
+        browseLevelStatusEl.textContent = '🔒 Locked (Pichhla level jeetein)';
+        browseLevelStatusEl.className = 'level-display-status locked';
+      }
+
+      const speedInfo = getLevelBotSpeeds(browsedLevel);
+      const groundTheme = getLevelGroundTheme(browsedLevel);
+      levelDifficultyText.textContent = `Ground: ${groundTheme.name} • Bot Speed Bonus: +${speedInfo.bonusRounded} px/s • 5 circles round mein Winner banne par +${WINNER_COIN_REWARD} coins milenge.`;
+      jumpLevelInput.value = String(browsedLevel);
+
+      if (gameState === 'playing') {
+        circlesHudEl.textContent = `L${selectedLevel} • Circles: ${currentCircleTarget}`;
+      }
+    }
+
+    function selectLevelIfUnlocked(lvl) {
+      const clamped = Math.max(1, Math.min(MAX_LEVEL, Math.floor(lvl)));
+      browsedLevel = clamped;
+      if (clamped <= unlockedLevel) {
+        selectedLevel = clamped;
+      }
+      syncLevelUI();
+      if (gameState !== 'playing' && typeof render === 'function') {
+        render();
+      }
+    }
+
+    document.getElementById('prev-level-btn').addEventListener('click', () => {
+      const next = browsedLevel > 1 ? browsedLevel - 1 : MAX_LEVEL;
+      selectLevelIfUnlocked(next);
+    });
+
+    document.getElementById('next-level-btn').addEventListener('click', () => {
+      const next = browsedLevel < MAX_LEVEL ? browsedLevel + 1 : 1;
+      selectLevelIfUnlocked(next);
+    });
+
+    document.getElementById('jump-level-btn').addEventListener('click', () => {
+      const val = Number(jumpLevelInput.value);
+      if (!Number.isFinite(val) || val < 1) {
+        selectLevelIfUnlocked(1);
+      } else {
+        selectLevelIfUnlocked(val);
+      }
+    });
+
+    jumpLevelInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('jump-level-btn').click();
+      }
+    });
+
+    document.getElementById('jump-latest-btn').addEventListener('click', () => {
+      selectLevelIfUnlocked(unlockedLevel);
     });
 
     function openLevelModal() {
       creatorPicker.classList.remove('open');
+      browsedLevel = selectedLevel;
+      syncLevelUI();
       levelModal.classList.add('open');
     }
 
@@ -961,7 +1285,26 @@
       startDockBtn.disabled = gameState === 'playing';
     }
 
-    // Creators order for Left/Right Statue Navigation
+    function goToCreatorHome() {
+      gameState = 'home';
+      resetManualInputs();
+      creatorPicker.classList.remove('open');
+      levelModal.classList.remove('open');
+      settingsModal.classList.remove('open');
+      endScreen.classList.add('hidden');
+      syncDockButtons();
+      syncCoinUI();
+      homeScreen.classList.remove('hidden');
+      syncLevelUI();
+      renderCreatorStatue();
+      render();
+    }
+
+    dockHomeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goToCreatorHome();
+    });
+
     const creatorOrder = ['allu', 'sunny', 'virat', 'modi', 'yogi'];
     let selectedCreator = 'allu';
     const creatorLabels = {
@@ -972,33 +1315,8 @@
       yogi: 'Yogi Adityanath'
     };
 
-    function renderCreatorStatue() {
-      statueCtx.clearRect(0, 0, statueCanvas.width, statueCanvas.height);
-
-      // Statue plinth / base
-      statueCtx.fillStyle = '#475569';
-      statueCtx.beginPath();
-      statueCtx.roundRect(22, 114, 72, 12, 5);
-      statueCtx.fill();
-      statueCtx.strokeStyle = '#fbbf24';
-      statueCtx.lineWidth = 1.5;
-      statueCtx.stroke();
-
-      statueCtx.save();
-      statueCtx.translate(58, 112);
-      statueCtx.scale(1.52, 1.52);
-      drawCreatorAppearanceTo(statueCtx, selectedCreator, 0);
-      statueCtx.restore();
-
-      const idx = creatorOrder.indexOf(selectedCreator);
-      statueCreatorNameEl.textContent = creatorLabels[selectedCreator] || selectedCreator;
-      statueCreatorIndexEl.textContent = `${idx + 1} / ${creatorOrder.length}`;
-    }
-
     function applyCreator(cid) {
       selectedCreator = cid;
-      const label = creatorLabels[cid] || cid;
-      activeCreatorText.textContent = label;
 
       document.querySelectorAll('.creator-choice-btn').forEach(b => {
         const isSel = b.dataset.creator === cid;
@@ -1009,8 +1327,10 @@
       if (players.length > 0 && players[0]) {
         players[0].creator = cid;
       }
-      renderCreatorStatue();
-      if (gameState !== 'playing') {
+      if (typeof renderCreatorStatue === 'function') {
+        renderCreatorStatue();
+      }
+      if (gameState !== 'playing' && typeof render === 'function') {
         render();
       }
     }
@@ -1030,11 +1350,6 @@
       stepCreator(1);
     });
 
-    creatorIconBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      creatorPicker.classList.toggle('open');
-    });
-
     document.getElementById('home-creator-icon').addEventListener('click', (e) => {
       e.stopPropagation();
       creatorPicker.classList.toggle('open');
@@ -1049,7 +1364,7 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (!creatorPicker.contains(e.target) && e.target !== creatorIconBtn && e.target.closest('#home-creator-icon') === null) {
+      if (!creatorPicker.contains(e.target) && e.target.closest('#home-creator-icon') === null) {
         creatorPicker.classList.remove('open');
       }
     });
@@ -1141,19 +1456,11 @@
       settingsModal.classList.remove('open');
     }
 
-    document.getElementById('settings-btn').addEventListener('click', openSettings);
     document.getElementById('home-settings-icon').addEventListener('click', openSettings);
     document.getElementById('open-settings-end-btn').addEventListener('click', openSettings);
     document.getElementById('close-settings-btn').addEventListener('click', closeSettings);
 
-    document.getElementById('back-home-btn').addEventListener('click', () => {
-      gameState = 'home';
-      syncDockButtons();
-      endScreen.classList.add('hidden');
-      homeScreen.classList.remove('hidden');
-      renderCreatorStatue();
-      render();
-    });
+    document.getElementById('back-home-btn').addEventListener('click', goToCreatorHome);
 
     window.addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; });
     window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
@@ -1285,6 +1592,29 @@
     };
     canvas.addEventListener('pointerup', endFloatingStick);
     canvas.addEventListener('pointercancel', endFloatingStick);
+  </script>
+  <script>
+    function renderCreatorStatue() {
+      statueCtx.clearRect(0, 0, statueCanvas.width, statueCanvas.height);
+
+      statueCtx.fillStyle = '#475569';
+      statueCtx.beginPath();
+      statueCtx.roundRect(22, 114, 72, 12, 5);
+      statueCtx.fill();
+      statueCtx.strokeStyle = '#fbbf24';
+      statueCtx.lineWidth = 1.5;
+      statueCtx.stroke();
+
+      statueCtx.save();
+      statueCtx.translate(58, 112);
+      statueCtx.scale(1.52, 1.52);
+      drawCreatorAppearanceTo(statueCtx, selectedCreator, 0);
+      statueCtx.restore();
+
+      const idx = creatorOrder.indexOf(selectedCreator);
+      statueCreatorNameEl.textContent = creatorLabels[selectedCreator] || selectedCreator;
+      statueCreatorIndexEl.textContent = `${idx + 1} / ${creatorOrder.length}`;
+    }
 
     function spawnCircles(count) {
       circles = [];
@@ -1336,6 +1666,12 @@
     }
 
     function initGame() {
+      if (selectedLevel > unlockedLevel) {
+        selectedLevel = unlockedLevel;
+      }
+      browsedLevel = selectedLevel;
+      syncLevelUI();
+
       resizeCanvas();
       phase = 'waiting';
       phaseTimer = CIRCLE_HIDDEN_TIME;
@@ -1349,7 +1685,7 @@
       levelModal.classList.remove('open');
       settingsModal.classList.remove('open');
 
-      const cfg = levelConfig[selectedLevel] || levelConfig[1];
+      const speedCfg = getLevelBotSpeeds(selectedLevel);
 
       players.push({
         id: 0,
@@ -1372,7 +1708,7 @@
           name: `#${i}`,
           x: ROOM.left + 24 + Math.random() * (ROOM.right - ROOM.left - 48),
           y: ROOM.top + 30 + Math.random() * (ROOM.bottom - ROOM.top - 55),
-          speed: cfg.botMin + Math.random() * (cfg.botMax - cfg.botMin),
+          speed: speedCfg.botMin + Math.random() * (speedCfg.botMax - speedCfg.botMin),
           alive: true,
           bobPhase: Math.random() * Math.PI * 2,
           wanderAngle: Math.random() * Math.PI * 2,
@@ -1412,13 +1748,25 @@
 
       const human = players[0];
       if (!human.alive) {
-        endGame(false, `Is round mein ${circles.length} circle the—aap samay par khali circle mein nahi pahunch paaye!`);
+        endGame(false, `Level ${selectedLevel} mein aap kisi khali circle mein nahi pahunch paaye!`);
         return;
       }
 
-      const aliveList = players.filter(p => p.alive);
-      if (aliveList.length === 1 && human.alive) {
-        endGame(true, 'Aakhiri 1 circle jeet kar aap Champion ban gaye!');
+      // 5 circles wale round mein bachne par Winner (+50 Coins) aur Next Level unlock
+      if (currentCircleTarget === 5 && human.alive) {
+        addCoins(WINNER_COIN_REWARD);
+        let winMsg = `Level ${selectedLevel} (5 circles round) mein Winner banne par aapko +${WINNER_COIN_REWARD} coins mile! (Total: ${coins})`;
+        if (selectedLevel < MAX_LEVEL) {
+          const nextLvl = selectedLevel + 1;
+          if (nextLvl > unlockedLevel) {
+            unlockedLevel = nextLvl;
+            saveUnlockedLevel(unlockedLevel);
+          }
+          syncLevelUI();
+          const nextTheme = getLevelGroundTheme(nextLvl);
+          winMsg = `Winner! Aapko +${WINNER_COIN_REWARD} coins mile (Total: ${coins}) aur Level ${nextLvl} (${nextTheme.name}) unlock ho gaya!`;
+        }
+        endGame(true, winMsg);
       }
     }
 
@@ -1426,11 +1774,32 @@
       gameState = 'ended';
       syncDockButtons();
       resetManualInputs();
-      endTitle.textContent = won ? 'Victory! Aap Jeet Gaye!' : 'Out!';
+      endTitle.textContent = won ? `Winner! +${WINNER_COIN_REWARD} Coins` : 'Out!';
       endTitle.style.color = won ? '#4ade80' : '#f87171';
       endMsg.textContent = message;
+
+      if (won && selectedLevel < MAX_LEVEL) {
+        nextLevelEndBtn.style.display = 'inline-block';
+        nextLevelEndBtn.textContent = `➡️ Level ${selectedLevel + 1} Khelein`;
+      } else {
+        nextLevelEndBtn.style.display = 'none';
+      }
+
       endScreen.classList.remove('hidden');
     }
+
+    nextLevelEndBtn.addEventListener('click', () => {
+      if (selectedLevel < MAX_LEVEL) {
+        selectedLevel += 1;
+        if (selectedLevel > unlockedLevel) {
+          unlockedLevel = selectedLevel;
+          saveUnlockedLevel(unlockedLevel);
+        }
+        browsedLevel = selectedLevel;
+        syncLevelUI();
+        initGame();
+      }
+    });
 
     function update(dt) {
       if (gameState !== 'playing') return;
@@ -1580,7 +1949,7 @@
       });
       particles = particles.filter(pt => pt.life > 0);
 
-      circlesHudEl.textContent = `Circles: ${currentCircleTarget}`;
+      circlesHudEl.textContent = `L${selectedLevel} • Circles: ${currentCircleTarget}`;
 
       const aliveTotal = players.filter(p => p.alive).length;
       aliveCountEl.textContent = `Alive: ${aliveTotal} / ${TOTAL_PLAYERS}`;
@@ -1617,13 +1986,15 @@
     }
 
     function drawRoom() {
-      ctx.fillStyle = '#e7dcc8';
+      const theme = getLevelGroundTheme(selectedLevel);
+
+      ctx.fillStyle = theme.wallTop;
       ctx.fillRect(0, 0, LOGICAL_W, ROOM.top);
 
-      ctx.fillStyle = '#8b5a2b';
+      ctx.fillStyle = theme.baseboard;
       ctx.fillRect(0, ROOM.top - 14, LOGICAL_W, 14);
 
-      ctx.fillStyle = '#cbbba0';
+      ctx.fillStyle = theme.wallSide;
       ctx.fillRect(0, 0, ROOM.left, LOGICAL_H);
       ctx.fillRect(ROOM.right, 0, LOGICAL_W - ROOM.right, LOGICAL_H);
 
@@ -1659,22 +2030,28 @@
       ctx.fill();
 
       const tileSize = isPortrait ? 44 : 48;
+      let rowIdx = 0;
       for (let y = ROOM.top; y < ROOM.bottom; y += tileSize) {
-        for (let x = ROOM.left; x < ROOM.right; x += tileSize) {
-          const isAlt = ((Math.floor(x / tileSize) + Math.floor(y / tileSize)) % 2) === 0;
-          ctx.fillStyle = isAlt ? '#c69c6d' : '#b88b58';
-          const w = Math.min(tileSize, ROOM.right - x);
-          const h = Math.min(tileSize, ROOM.bottom - y);
-          ctx.fillRect(x, y, w, h);
-          ctx.strokeStyle = 'rgba(92, 60, 30, 0.25)';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(x, y, w, h);
+        const brickShift = theme.pattern === 'brick' && (rowIdx % 2 === 1) ? tileSize * 0.5 : 0;
+        for (let x = ROOM.left - brickShift; x < ROOM.right; x += tileSize) {
+          const isAlt = ((Math.floor((x + brickShift) / tileSize) + rowIdx) % 2) === 0;
+          ctx.fillStyle = isAlt ? theme.tileA : theme.tileB;
+          const drawX = Math.max(ROOM.left, x);
+          const drawW = Math.min(ROOM.right, x + tileSize) - drawX;
+          const drawH = Math.min(tileSize, ROOM.bottom - y);
+          if (drawW > 0 && drawH > 0) {
+            ctx.fillRect(drawX, y, drawW, drawH);
+            ctx.strokeStyle = theme.gridLine;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(drawX, y, drawW, drawH);
+          }
         }
+        rowIdx += 1;
       }
 
       const carpetMarginX = (ROOM.right - ROOM.left) * 0.16;
       const carpetMarginY = (ROOM.bottom - ROOM.top) * 0.16;
-      ctx.fillStyle = 'rgba(153, 27, 27, 0.2)';
+      ctx.fillStyle = theme.carpetFill;
       ctx.beginPath();
       ctx.roundRect(
         ROOM.left + carpetMarginX,
@@ -1684,16 +2061,16 @@
         22
       );
       ctx.fill();
-      ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+      ctx.strokeStyle = theme.carpetStroke;
       ctx.lineWidth = 3;
       ctx.stroke();
 
       drawPlant(ROOM.left + 18, ROOM.top + 18);
       drawPlant(ROOM.right - 18, ROOM.top + 18);
 
-      ctx.fillStyle = '#4a2c11';
+      ctx.fillStyle = theme.baseboard;
       ctx.fillRect(0, ROOM.bottom, LOGICAL_W, 5);
-      ctx.fillStyle = '#241810';
+      ctx.fillStyle = theme.underGround;
       ctx.fillRect(0, ROOM.bottom + 5, LOGICAL_W, LOGICAL_H - ROOM.bottom - 5);
     }
 
@@ -1748,6 +2125,7 @@
         ctx.restore();
       });
     }
+
     function drawCreatorAppearanceTo(targetCtx, type, bob) {
       const headY = -52 + bob;
 
@@ -2138,6 +2516,8 @@
     document.getElementById('home-start-icon').addEventListener('click', initGame);
     document.getElementById('restart-btn').addEventListener('click', initGame);
 
+    syncCoinUI();
+    syncLevelUI();
     syncDockButtons();
     renderCreatorStatue();
     resizeCanvas();
