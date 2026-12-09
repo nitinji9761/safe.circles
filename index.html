@@ -159,6 +159,15 @@
       background: rgba(59, 130, 246, 0.24);
       border-color: #60a5fa;
     }
+    #dock-mute-btn.is-unmuted {
+      border-color: rgba(74, 222, 128, 0.8);
+      color: #bbf7d0;
+    }
+    #dock-mute-btn.is-muted {
+      border-color: rgba(248, 113, 113, 0.85);
+      background: rgba(239, 68, 68, 0.2);
+      color: #fecaca;
+    }
 
     /* Creator Name Chooser Popover (Home Screen) */
     #creator-picker {
@@ -173,7 +182,7 @@
       display: none;
       flex-direction: column;
       gap: 6px;
-      min-width: 220px;
+      min-width: 255px;
       z-index: 25;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
     }
@@ -202,6 +211,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       transition: background 0.12s, border-color 0.12s;
     }
     .creator-choice-btn:hover {
@@ -211,6 +221,16 @@
       background: rgba(245, 158, 11, 0.22);
       border-color: #fbbf24;
       color: #fde68a;
+    }
+    .creator-choice-btn.locked-creator {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(248, 113, 113, 0.28);
+    }
+    .creator-lock-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde047;
     }
 
     /* 1. D-Pad Controller */
@@ -310,7 +330,7 @@
       pointer-events: none;
     }
 
-    /* Modals (Settings & Level) */
+    /* Modals (Settings, Level & Coin Shop) */
     .modal-backdrop {
       position: absolute;
       inset: 0;
@@ -331,7 +351,7 @@
       border: 2px solid rgba(251, 191, 36, 0.55);
       border-radius: 14px;
       padding: clamp(16px, 3vw, 24px);
-      max-width: 460px;
+      max-width: 490px;
       width: 100%;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       max-height: 92vh;
@@ -352,6 +372,109 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 14px;
+    }
+
+    /* Separate Sound Toggle Rows Inside Settings */
+    .sound-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sound-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .sound-box-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .sound-box-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .sound-toggle-btn {
+      border: 2px solid #fbbf24;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .sound-toggle-btn.is-on {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: #4ade80;
+      color: #bbf7d0;
+    }
+    .sound-toggle-btn.is-off {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #f87171;
+      color: #fecaca;
+    }
+
+    /* Coin Shop Items */
+    .shop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .shop-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(251, 191, 36, 0.32);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .shop-item-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .shop-item-desc {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .shop-buy-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .shop-buy-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .shop-status-msg {
+      font-size: 12px;
+      color: #4ade80;
+      min-height: 18px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .shop-status-msg.warn {
+      color: #fca5a5;
     }
 
     /* 1 to 10000 Level Selector Styles */
@@ -523,7 +646,7 @@
       border: 1px solid rgba(251, 191, 36, 0.42);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-weight: 700;
     }
 
@@ -533,7 +656,7 @@
       align-items: center;
       justify-content: center;
       gap: clamp(12px, 3.5vw, 28px);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .nav-symbol-btn {
       width: clamp(44px, 7vw, 56px);
@@ -568,12 +691,16 @@
       border: 2px solid rgba(251, 191, 36, 0.55);
       border-radius: 18px;
       padding: 10px 18px 12px;
-      min-width: clamp(160px, 28vw, 220px);
+      min-width: clamp(180px, 29vw, 240px);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
+    .statue-pedestal.is-locked {
+      border-color: rgba(248, 113, 113, 0.75);
+      background: rgba(239, 68, 68, 0.07);
+    }
     #creator-statue-canvas {
-      width: 116px;
-      height: 132px;
+      width: 112px;
+      height: 126px;
       display: block;
     }
     .statue-name {
@@ -587,6 +714,41 @@
       color: #cbd5e1;
       font-weight: 600;
       margin-top: 2px;
+      margin-bottom: 8px;
+    }
+
+    /* Select / Unlock Button Directly on Statue Pedestal */
+    .statue-action-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.12s, background 0.12s;
+      min-width: 128px;
+    }
+    .statue-action-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .statue-action-btn.is-selected {
+      background: rgba(74, 222, 128, 0.22);
+      border: 1.5px solid #4ade80;
+      color: #bbf7d0;
+    }
+    .statue-action-btn.is-select {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111;
+    }
+    .statue-action-btn.is-unlock {
+      background: rgba(239, 68, 68, 0.24);
+      border: 1.5px solid #f87171;
+      color: #fecaca;
+    }
+    .statue-action-btn.is-affordable-unlock {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
     }
 
     /* Creator Home Icons Row (Start | Settings | Creator | Level) */
@@ -700,6 +862,10 @@
   <div id="game-wrapper">
     <canvas id="gameCanvas"></canvas>
 
+    <!-- Creator Home Page Audio Player & Room Ground Audio Player -->
+    <audio id="home-bg-audio" loop preload="auto"></audio>
+    <audio id="room-bg-audio" loop preload="auto"></audio>
+
     <div id="hud">
       <div class="hud-box" id="circles-hud">L1 • Circles: 25</div>
       <div id="phase-banner">Ready</div>
@@ -708,25 +874,25 @@
 
     <!-- Creator Name Chooser Popover (Home Screen) -->
     <div id="creator-picker">
-      <div class="creator-picker-title">Creator Naam Chunein</div>
-      <button class="creator-choice-btn selected" data-creator="allu">
-        <span>Allu Arjun</span><span>✓</span>
+      <div class="creator-picker-title">Creator Dekhein / Chunein / Unlock Karein</div>
+      <button class="creator-choice-btn selected" id="pick-btn-allu" data-creator="allu">
+        <span>Allu Arjun</span><span class="creator-lock-badge">✓ Selected</span>
       </button>
-      <button class="creator-choice-btn" data-creator="sunny">
-        <span>Sunny Deol</span><span></span>
+      <button class="creator-choice-btn locked-creator" id="pick-btn-sunny" data-creator="sunny">
+        <span>Sunny Deol</span><span class="creator-lock-badge">🔒 2500 🪙</span>
       </button>
-      <button class="creator-choice-btn" data-creator="virat">
-        <span>Virat Kohli</span><span></span>
+      <button class="creator-choice-btn locked-creator" id="pick-btn-virat" data-creator="virat">
+        <span>Virat Kohli</span><span class="creator-lock-badge">🔒 3000 🪙</span>
       </button>
-      <button class="creator-choice-btn" data-creator="modi">
-        <span>Narendra Modi</span><span></span>
+      <button class="creator-choice-btn locked-creator" id="pick-btn-modi" data-creator="modi">
+        <span>Narendra Modi</span><span class="creator-lock-badge">🔒 3500 🪙</span>
       </button>
-      <button class="creator-choice-btn" data-creator="yogi">
-        <span>Yogi Adityanath</span><span></span>
+      <button class="creator-choice-btn locked-creator" id="pick-btn-yogi" data-creator="yogi">
+        <span>Yogi Adityanath</span><span class="creator-lock-badge">🔒 4000 🪙</span>
       </button>
     </div>
 
-    <!-- Ground Ke Niche Dock: Home | Stop | Start -->
+    <!-- Ground Ke Niche Dock: Home | Stop | Start | Mute/Unmute -->
     <div id="bottom-dock">
       <button class="dock-icon-btn" id="dock-home-btn" title="Creator Home Page Par Jaayein">
         🏠 <span class="btn-text">Home</span>
@@ -736,6 +902,9 @@
       </button>
       <button class="dock-icon-btn" id="start-dock-btn" title="Game Start / Resume Karein">
         ▶️ <span class="btn-text">Start</span>
+      </button>
+      <button class="dock-icon-btn is-unmuted" id="dock-mute-btn" title="Current Page Music Mute / Unmute Karein">
+        🔊 <span class="btn-text">Room Sound</span>
       </button>
     </div>
 
@@ -755,6 +924,83 @@
     <!-- 3. Floating Joystick -->
     <div id="floating-joystick">
       <div id="floating-knob"></div>
+    </div>
+
+    <!-- Coin Shop Modal -->
+    <div class="modal-backdrop" id="coin-shop-modal">
+      <div class="modal-card">
+        <h2>🪙 Coin Shop</h2>
+        <p class="sub">Balance: <b id="shop-coin-balance">0</b> Coins • 5 Circles Winner = <b>+50 Coins</b></p>
+
+        <div class="shop-list">
+          <div class="shop-item">
+            <div>
+              <div class="shop-item-title">Unlock Sunny Deol</div>
+              <div class="shop-item-desc">Sunny Deol creator statue &amp; player unlock</div>
+            </div>
+            <button class="shop-buy-btn" id="buy-creator-sunny-btn">🔒 2500 🪙</button>
+          </div>
+
+          <div class="shop-item">
+            <div>
+              <div class="shop-item-title">Unlock Virat Kohli</div>
+              <div class="shop-item-desc">Virat Kohli creator statue &amp; player unlock</div>
+            </div>
+            <button class="shop-buy-btn" id="buy-creator-virat-btn">🔒 3000 🪙</button>
+          </div>
+
+          <div class="shop-item">
+            <div>
+              <div class="shop-item-title">Unlock Narendra Modi</div>
+              <div class="shop-item-desc">Narendra Modi creator statue &amp; player unlock</div>
+            </div>
+            <button class="shop-buy-btn" id="buy-creator-modi-btn">🔒 3500 🪙</button>
+          </div>
+
+          <div class="shop-item">
+            <div>
+              <div class="shop-item-title">Unlock Yogi Adityanath</div>
+              <div class="shop-item-desc">Yogi Adityanath creator statue &amp; player unlock</div>
+            </div>
+            <button class="shop-buy-btn" id="buy-creator-yogi-btn">🔒 4000 🪙</button>
+          </div>
+
+          <div class="shop-item">
+            <div>
+              <div class="shop-item-title">YOU Speed Boost (+15 px/s)</div>
+              <div class="shop-item-desc">YOU ki speed permanent +15 badhayein (Max 450)</div>
+            </div>
+            <button class="shop-buy-btn" id="buy-speed-btn">500 🪙</button>
+          </div>
+
+          <div class="shop-item">
+            <div>
+              <div class="shop-item-title">Royal Gold Statue Skin</div>
+              <div class="shop-item-desc">Creator statue aur YOU base ke liye gold aura skin</div>
+            </div>
+            <button class="shop-buy-btn" id="buy-skin-btn">1500 🪙</button>
+          </div>
+
+          <div class="shop-item">
+            <div>
+              <div class="shop-item-title">Unlock Next Level</div>
+              <div class="shop-item-desc">Agla level seedha unlock karein (1 - 10000)</div>
+            </div>
+            <button class="shop-buy-btn" id="buy-level-btn">2500 🪙</button>
+          </div>
+
+          <div class="shop-item">
+            <div>
+              <div class="shop-item-title">Match Head-Start Surge (+65 px/s)</div>
+              <div class="shop-item-desc">Agle 1 match mein YOU ko +65 extra speed boost</div>
+            </div>
+            <button class="shop-buy-btn" id="buy-surge-btn">10000 🪙</button>
+          </div>
+        </div>
+
+        <div class="shop-status-msg" id="shop-status-msg"></div>
+        <button class="action-btn" id="close-coin-shop-btn">Done</button>
+      </div>
     </div>
 
     <!-- Level Selector Modal (1 to 10000) -->
@@ -798,11 +1044,30 @@
       </div>
     </div>
 
-    <!-- Settings Modal (Controls, Speed & Rules 1, 2, 3) -->
+    <!-- Settings Modal (Separate Creator Home & Room Ground Sound Toggles, Controls, Speed & Rules) -->
     <div class="modal-backdrop" id="settings-modal">
       <div class="modal-card">
         <h2>⚙️ Game Settings</h2>
-        <p class="sub">Control aur <b>YOU</b> player ki speed set karein (Current: <b id="current-mode-label">D-Pad Controller</b>)</p>
+        <p class="sub">Creator Home aur Room Ground ka sound alag set karein (Current: <b id="current-mode-label">D-Pad Controller</b>)</p>
+
+        <div class="sound-group">
+          <div class="sound-box">
+            <div>
+              <div class="sound-box-title">🏠 Creator Home Music</div>
+              <div class="sound-box-sub">Sirf Creator Home page ke liye (home-music.mp3)</div>
+            </div>
+            <button class="sound-toggle-btn is-on" id="home-sound-toggle-btn">🔊 Home ON</button>
+          </div>
+
+          <div class="sound-box">
+            <div>
+              <div class="sound-box-title">🎮 Room Ground Music &amp; SFX</div>
+              <div class="sound-box-sub">Sirf Room Ground page ke liye (room-music.mp3)</div>
+            </div>
+            <button class="sound-toggle-btn is-on" id="room-sound-toggle-btn">🔊 Room ON</button>
+          </div>
+        </div>
+
         <div class="control-options">
           <button class="mode-option selected" data-mode="dpad">
             🎮 D-Pad Controller
@@ -827,7 +1092,7 @@
             <span>🏃 YOU Player Speed</span>
             <span id="you-speed-value">255</span>
           </div>
-          <input type="range" id="you-speed-slider" min="160" max="420" step="5" value="255" />
+          <input type="range" id="you-speed-slider" min="160" max="450" step="5" value="255" />
         </div>
 
         <div class="rules-list">
@@ -844,25 +1109,26 @@
     <div class="overlay" id="home-screen">
       <!-- Top-Right Corner Coin Button -->
       <div class="home-top-coin-wrap">
-        <button class="small-icon-btn coin-btn" id="home-coin-btn" title="Aapke Total Coins (Har Winner Par +50 Coin)">
+        <button class="small-icon-btn coin-btn" id="home-coin-btn" title="Coin Shop Kholein">
           🪙 <span id="home-coin-count">0</span> <span>Coin</span>
         </button>
       </div>
 
-      <h1>Circle Survival</h1>
+      <h1>30 Toys - Circle Survival</h1>
       <div class="home-subtitle">
         Creator Statue • <span id="home-level-badge">Level 1 (🔓 1/10000)</span>
       </div>
 
-      <!-- Left & Right Symbol Ke Saath Creator Statue -->
+      <!-- Left & Right Symbol Se Dekhein, Neeche Button Se Select / Unlock Karein -->
       <div class="creator-statue-stage">
-        <button class="nav-symbol-btn" id="prev-creator-symbol" title="Pichhla Creator">◀️</button>
-        <div class="statue-pedestal">
-          <canvas id="creator-statue-canvas" width="116" height="132"></canvas>
+        <button class="nav-symbol-btn" id="prev-creator-symbol" title="Pichhla Creator Dekhein">◀️</button>
+        <div class="statue-pedestal" id="statue-pedestal-card">
+          <canvas id="creator-statue-canvas" width="112" height="126"></canvas>
           <div class="statue-name" id="statue-creator-name">Allu Arjun</div>
           <div class="statue-index" id="statue-creator-index">1 / 5</div>
+          <button class="statue-action-btn is-selected" id="statue-action-btn">✓ Selected</button>
         </div>
-        <button class="nav-symbol-btn" id="next-creator-symbol" title="Agla Creator">▶️</button>
+        <button class="nav-symbol-btn" id="next-creator-symbol" title="Agla Creator Dekhein">▶️</button>
       </div>
 
       <!-- Creator Home Icons: Start | Settings | Creator | Level -->
@@ -898,11 +1164,15 @@
     const wrapper = document.getElementById('game-wrapper');
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
+    const homeBgAudio = document.getElementById('home-bg-audio');
+    const roomBgAudio = document.getElementById('room-bg-audio');
 
     const statueCanvas = document.getElementById('creator-statue-canvas');
     const statueCtx = statueCanvas.getContext('2d');
+    const statuePedestalCard = document.getElementById('statue-pedestal-card');
     const statueCreatorNameEl = document.getElementById('statue-creator-name');
     const statueCreatorIndexEl = document.getElementById('statue-creator-index');
+    const statueActionBtn = document.getElementById('statue-action-btn');
 
     const circlesHudEl = document.getElementById('circles-hud');
     const phaseBannerEl = document.getElementById('phase-banner');
@@ -917,8 +1187,21 @@
     const creatorPicker = document.getElementById('creator-picker');
     const stopGameBtn = document.getElementById('stop-game-btn');
     const startDockBtn = document.getElementById('start-dock-btn');
+    const dockMuteBtn = document.getElementById('dock-mute-btn');
     const homeCoinBtn = document.getElementById('home-coin-btn');
     const homeCoinCountEl = document.getElementById('home-coin-count');
+
+    const coinShopModal = document.getElementById('coin-shop-modal');
+    const shopCoinBalanceEl = document.getElementById('shop-coin-balance');
+    const shopStatusMsgEl = document.getElementById('shop-status-msg');
+    const buyCreatorSunnyBtn = document.getElementById('buy-creator-sunny-btn');
+    const buyCreatorViratBtn = document.getElementById('buy-creator-virat-btn');
+    const buyCreatorModiBtn = document.getElementById('buy-creator-modi-btn');
+    const buyCreatorYogiBtn = document.getElementById('buy-creator-yogi-btn');
+    const buySpeedBtn = document.getElementById('buy-speed-btn');
+    const buySkinBtn = document.getElementById('buy-skin-btn');
+    const buyLevelBtn = document.getElementById('buy-level-btn');
+    const buySurgeBtn = document.getElementById('buy-surge-btn');
 
     const levelModal = document.getElementById('level-modal');
     const currentLevelLabel = document.getElementById('current-level-label');
@@ -930,6 +1213,8 @@
     const homeLevelBadge = document.getElementById('home-level-badge');
 
     const settingsModal = document.getElementById('settings-modal');
+    const homeSoundToggleBtn = document.getElementById('home-sound-toggle-btn');
+    const roomSoundToggleBtn = document.getElementById('room-sound-toggle-btn');
     const currentModeLabel = document.getElementById('current-mode-label');
     const youSpeedSlider = document.getElementById('you-speed-slider');
     const youSpeedValue = document.getElementById('you-speed-value');
@@ -952,6 +1237,224 @@
       top: 92,
       bottom: 522
     };
+
+    // Separate Audio for Creator Home (home-music.mp3) & Room Ground (room-music.mp3)
+    const HOME_MUSIC_SRC = 'home-music.mp3';
+    const ROOM_MUSIC_SRC = 'room-music.mp3';
+    const HOME_SOUND_KEY = 'safe_circle_home_sound_v1';
+    const ROOM_SOUND_KEY = 'safe_circle_room_sound_v1';
+
+    homeBgAudio.src = HOME_MUSIC_SRC;
+    homeBgAudio.volume = 0.7;
+
+    roomBgAudio.src = ROOM_MUSIC_SRC;
+    roomBgAudio.volume = 0.75;
+
+    function loadBoolPref(key, fallback = true) {
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved === '0') return false;
+        if (saved === '1') return true;
+      } catch (e) {}
+      return fallback;
+    }
+
+    function saveBoolPref(key, val) {
+      try {
+        localStorage.setItem(key, val ? '1' : '0');
+      } catch (e) {}
+    }
+
+    let homeSoundEnabled = loadBoolPref(HOME_SOUND_KEY, true);
+    let roomSoundEnabled = loadBoolPref(ROOM_SOUND_KEY, true);
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', gainPeak = 0.06, delay = 0) {
+      const ac = ensureAudioContext();
+      if (!ac) return;
+
+      const now = ac.currentTime + delay;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(gainPeak, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playSfx(kind) {
+      if (gameState === 'home' && !homeSoundEnabled) return;
+      if (gameState !== 'home' && !roomSoundEnabled) return;
+
+      if (kind === 'click') {
+        playTone(620, 0.06, 'triangle', 0.05);
+      } else if (kind === 'claim') {
+        playTone(523.25, 0.09, 'sine', 0.07, 0);
+        playTone(783.99, 0.14, 'sine', 0.07, 0.07);
+      } else if (kind === 'out') {
+        playTone(220, 0.18, 'sawtooth', 0.06, 0);
+        playTone(146.83, 0.28, 'sawtooth', 0.06, 0.12);
+      } else if (kind === 'win') {
+        playTone(523.25, 0.12, 'triangle', 0.08, 0);
+        playTone(659.25, 0.12, 'triangle', 0.08, 0.11);
+        playTone(783.99, 0.12, 'triangle', 0.08, 0.22);
+        playTone(1046.5, 0.26, 'triangle', 0.09, 0.33);
+      }
+    }
+
+    function syncSoundZone() {
+      if (gameState === 'home') {
+        roomBgAudio.pause();
+        if (homeSoundEnabled) {
+          homeBgAudio.play().catch(() => {});
+        } else {
+          homeBgAudio.pause();
+        }
+      } else if (gameState === 'playing') {
+        homeBgAudio.pause();
+        if (roomSoundEnabled) {
+          roomBgAudio.play().catch(() => {});
+        } else {
+          roomBgAudio.pause();
+        }
+      } else {
+        homeBgAudio.pause();
+        roomBgAudio.pause();
+      }
+    }
+
+    function syncSoundUI() {
+      if (homeSoundEnabled) {
+        homeSoundToggleBtn.textContent = '🔊 Home ON';
+        homeSoundToggleBtn.className = 'sound-toggle-btn is-on';
+      } else {
+        homeSoundToggleBtn.textContent = '🔇 Home OFF';
+        homeSoundToggleBtn.className = 'sound-toggle-btn is-off';
+      }
+
+      if (roomSoundEnabled) {
+        roomSoundToggleBtn.textContent = '🔊 Room ON';
+        roomSoundToggleBtn.className = 'sound-toggle-btn is-on';
+      } else {
+        roomSoundToggleBtn.textContent = '🔇 Room OFF';
+        roomSoundToggleBtn.className = 'sound-toggle-btn is-off';
+      }
+
+      const isHomeContext = gameState === 'home';
+      const activeEnabled = isHomeContext ? homeSoundEnabled : roomSoundEnabled;
+      const pageLabel = isHomeContext ? 'Home' : 'Room';
+
+      if (activeEnabled) {
+        dockMuteBtn.innerHTML = `🔊 <span class="btn-text">${pageLabel} ON</span>`;
+        dockMuteBtn.classList.remove('is-muted');
+        dockMuteBtn.classList.add('is-unmuted');
+        dockMuteBtn.title = `${pageLabel} Sound ON hai — Mute karne ke liye click karein`;
+      } else {
+        dockMuteBtn.innerHTML = `🔇 <span class="btn-text">${pageLabel} Mute</span>`;
+        dockMuteBtn.classList.remove('is-unmuted');
+        dockMuteBtn.classList.add('is-muted');
+        dockMuteBtn.title = `${pageLabel} Sound Muted hai — Unmute karne ke liye click karein`;
+      }
+    }
+
+    function setHomeSoundEnabled(val) {
+      homeSoundEnabled = Boolean(val);
+      saveBoolPref(HOME_SOUND_KEY, homeSoundEnabled);
+      syncSoundUI();
+      if (homeSoundEnabled) {
+        ensureAudioContext();
+        if (gameState === 'home') playTone(740, 0.08, 'sine', 0.06);
+      }
+      syncSoundZone();
+    }
+
+    function setRoomSoundEnabled(val) {
+      roomSoundEnabled = Boolean(val);
+      saveBoolPref(ROOM_SOUND_KEY, roomSoundEnabled);
+      syncSoundUI();
+      if (roomSoundEnabled) {
+        ensureAudioContext();
+        if (gameState !== 'home') playTone(740, 0.08, 'sine', 0.06);
+      }
+      syncSoundZone();
+    }
+
+    homeSoundToggleBtn.addEventListener('click', () => {
+      setHomeSoundEnabled(!homeSoundEnabled);
+    });
+
+    roomSoundToggleBtn.addEventListener('click', () => {
+      setRoomSoundEnabled(!roomSoundEnabled);
+    });
+
+    // Dock mute button sirf current page (Home ya Room Ground) ka music toggle karta hai
+    dockMuteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (gameState === 'home') {
+        setHomeSoundEnabled(!homeSoundEnabled);
+      } else {
+        setRoomSoundEnabled(!roomSoundEnabled);
+      }
+    });
+
+    // Creator Unlock Costs & Storage
+    const CREATOR_COSTS = {
+      allu: 0,
+      sunny: 2500,
+      virat: 3000,
+      modi: 3500,
+      yogi: 4000
+    };
+    const UNLOCKED_CREATORS_KEY = 'safe_circle_unlocked_creators_v1';
+
+    function loadUnlockedCreators() {
+      const base = { allu: true, sunny: false, virat: false, modi: false, yogi: false };
+      try {
+        const raw = localStorage.getItem(UNLOCKED_CREATORS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.keys(base).forEach(k => {
+            if (k === 'allu') {
+              base.allu = true;
+            } else if (parsed && parsed[k] === true) {
+              base[k] = true;
+            }
+          });
+        }
+      } catch (e) {}
+      return base;
+    }
+
+    function saveUnlockedCreators(map) {
+      try {
+        localStorage.setItem(UNLOCKED_CREATORS_KEY, JSON.stringify({ ...map, allu: true }));
+      } catch (e) {}
+    }
+
+    let unlockedCreators = loadUnlockedCreators();
+
+    function isCreatorUnlocked(cid) {
+      return cid === 'allu' || Boolean(unlockedCreators[cid]);
+    }
 
     const GROUND_THEMES = [
       {
@@ -1115,15 +1618,21 @@
     window.addEventListener('resize', resizeCanvas);
     window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
 
-    // 25 -> 20 -> 15 -> 10 -> 5 sequence
     const CIRCLE_SEQUENCE = [25, 20, 15, 10, 5];
     const CIRCLE_VISIBLE_TIME = 5;
     const CIRCLE_HIDDEN_TIME = 10;
     const TOTAL_PLAYERS = 30;
     const MAX_LEVEL = 10000;
     const WINNER_COIN_REWARD = 50;
+
+    const COST_SPEED_BOOST = 500;
+    const COST_ROYAL_SKIN = 1500;
+    const COST_LEVEL_UNLOCK = 2500;
+    const COST_HEADSTART_SURGE = 10000;
+
     const UNLOCK_STORAGE_KEY = 'safe_circle_unlocked_level_v1';
     const COINS_STORAGE_KEY = 'safe_circle_coins_v1';
+    const SKIN_STORAGE_KEY = 'safe_circle_royal_skin_v1';
 
     let gameState = 'home';
     let phase = 'waiting';
@@ -1151,10 +1660,111 @@
       } catch (e) {}
     }
 
+    function loadRoyalSkin() {
+      try {
+        return localStorage.getItem(SKIN_STORAGE_KEY) === '1';
+      } catch (e) {}
+      return false;
+    }
+
+    function saveRoyalSkin(val) {
+      try {
+        localStorage.setItem(SKIN_STORAGE_KEY, val ? '1' : '0');
+      } catch (e) {}
+    }
+
     let coins = loadCoins();
+    let hasRoyalSkin = loadRoyalSkin();
+    let hasHeadStartSurge = false;
+
+    const creatorOrder = ['allu', 'sunny', 'virat', 'modi', 'yogi'];
+    let viewedCreator = 'allu';
+    let selectedCreator = 'allu';
+    const creatorLabels = {
+      allu: 'Allu Arjun',
+      sunny: 'Sunny Deol',
+      virat: 'Virat Kohli',
+      modi: 'Narendra Modi',
+      yogi: 'Yogi Adityanath'
+    };
+
+    function syncCreatorButtonsUI() {
+      creatorOrder.forEach(cid => {
+        const btn = document.getElementById(`pick-btn-${cid}`);
+        if (!btn) return;
+        const unlocked = isCreatorUnlocked(cid);
+        const isSel = selectedCreator === cid;
+        btn.classList.toggle('selected', isSel && unlocked);
+        btn.classList.toggle('locked-creator', !unlocked);
+
+        const badge = btn.querySelector('.creator-lock-badge');
+        if (badge) {
+          if (!unlocked) {
+            badge.textContent = `🔒 ${CREATOR_COSTS[cid]} 🪙`;
+          } else if (isSel) {
+            badge.textContent = '✓ Selected';
+          } else {
+            badge.textContent = 'Select';
+          }
+        }
+      });
+
+      const unlocked = isCreatorUnlocked(viewedCreator);
+      const isSel = selectedCreator === viewedCreator;
+      const cost = CREATOR_COSTS[viewedCreator] || 0;
+
+      statueActionBtn.classList.remove('is-selected', 'is-select', 'is-unlock', 'is-affordable-unlock');
+      if (!unlocked) {
+        statueActionBtn.textContent = `🔒 Unlock (${cost} 🪙)`;
+        statueActionBtn.classList.add(coins >= cost ? 'is-affordable-unlock' : 'is-unlock');
+      } else if (isSel) {
+        statueActionBtn.textContent = '✓ Selected';
+        statueActionBtn.classList.add('is-selected');
+      } else {
+        statueActionBtn.textContent = 'Select Creator';
+        statueActionBtn.classList.add('is-select');
+      }
+    }
 
     function syncCoinUI() {
       homeCoinCountEl.textContent = String(coins);
+      shopCoinBalanceEl.textContent = String(coins);
+
+      const creatorBtns = [
+        { id: 'sunny', btn: buyCreatorSunnyBtn },
+        { id: 'virat', btn: buyCreatorViratBtn },
+        { id: 'modi', btn: buyCreatorModiBtn },
+        { id: 'yogi', btn: buyCreatorYogiBtn }
+      ];
+
+      creatorBtns.forEach(({ id, btn }) => {
+        const unlocked = isCreatorUnlocked(id);
+        const cost = CREATOR_COSTS[id];
+        if (unlocked) {
+          btn.disabled = true;
+          btn.textContent = 'UNLOCKED';
+        } else {
+          btn.disabled = coins < cost;
+          btn.textContent = `🔒 ${cost} 🪙`;
+        }
+      });
+
+      buySpeedBtn.disabled = coins < COST_SPEED_BOOST || youPlayerSpeed >= 450;
+      buySpeedBtn.textContent = youPlayerSpeed >= 450 ? 'MAX' : `${COST_SPEED_BOOST} 🪙`;
+
+      buySkinBtn.disabled = hasRoyalSkin || coins < COST_ROYAL_SKIN;
+      buySkinBtn.textContent = hasRoyalSkin ? 'OWNED' : `${COST_ROYAL_SKIN} 🪙`;
+
+      buyLevelBtn.disabled = unlockedLevel >= MAX_LEVEL || coins < COST_LEVEL_UNLOCK;
+      buyLevelBtn.textContent = unlockedLevel >= MAX_LEVEL ? 'MAX' : `${COST_LEVEL_UNLOCK} 🪙`;
+
+      buySurgeBtn.disabled = hasHeadStartSurge || coins < COST_HEADSTART_SURGE;
+      buySurgeBtn.textContent = hasHeadStartSurge ? 'ACTIVE' : `${COST_HEADSTART_SURGE} 🪙`;
+
+      syncCreatorButtonsUI();
+      if (typeof renderCreatorStatue === 'function') {
+        renderCreatorStatue();
+      }
     }
 
     function addCoins(amount) {
@@ -1163,9 +1773,116 @@
       syncCoinUI();
     }
 
-    homeCoinBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      alert(`🪙 Total Coins: ${coins}\n5 circles round mein Winner banne par +${WINNER_COIN_REWARD} coins milte hain.`);
+    function openCoinShop(e, presetMessage = '', isWarn = false) {
+      if (e) e.stopPropagation();
+      playSfx('click');
+      creatorPicker.classList.remove('open');
+      shopStatusMsgEl.textContent = presetMessage;
+      shopStatusMsgEl.classList.toggle('warn', isWarn);
+      syncCoinUI();
+      coinShopModal.classList.add('open');
+    }
+
+    function tryUnlockCreator(cid, fromShop = false) {
+      viewedCreator = cid;
+
+      if (isCreatorUnlocked(cid)) {
+        applyCreator(cid);
+        return true;
+      }
+
+      const cost = CREATOR_COSTS[cid] || 0;
+      const label = creatorLabels[cid] || cid;
+
+      if (coins < cost) {
+        playSfx('click');
+        const needed = cost - coins;
+        const msg = `🔒 ${label} unlock karne ke liye ${cost} coins chahiye (Aapke paas ${coins} coins hain — ${needed} coins aur chahiye).`;
+        if (fromShop) {
+          shopStatusMsgEl.textContent = msg;
+          shopStatusMsgEl.classList.add('warn');
+        } else {
+          openCoinShop(null, msg, true);
+        }
+        return false;
+      }
+
+      coins -= cost;
+      saveCoins(coins);
+      unlockedCreators[cid] = true;
+      saveUnlockedCreators(unlockedCreators);
+      applyCreator(cid);
+      playSfx('claim');
+      syncCoinUI();
+
+      if (fromShop) {
+        shopStatusMsgEl.textContent = `✅ ${label} (${cost} coins) unlock ho gaya!`;
+        shopStatusMsgEl.classList.remove('warn');
+      }
+      return true;
+    }
+
+    buyCreatorSunnyBtn.addEventListener('click', () => tryUnlockCreator('sunny', true));
+    buyCreatorViratBtn.addEventListener('click', () => tryUnlockCreator('virat', true));
+    buyCreatorModiBtn.addEventListener('click', () => tryUnlockCreator('modi', true));
+    buyCreatorYogiBtn.addEventListener('click', () => tryUnlockCreator('yogi', true));
+
+    homeCoinBtn.addEventListener('click', (e) => openCoinShop(e));
+    document.getElementById('close-coin-shop-btn').addEventListener('click', () => {
+      playSfx('click');
+      coinShopModal.classList.remove('open');
+    });
+
+    buySpeedBtn.addEventListener('click', () => {
+      if (coins < COST_SPEED_BOOST || youPlayerSpeed >= 450) return;
+      coins -= COST_SPEED_BOOST;
+      saveCoins(coins);
+      applyYouSpeed(Math.min(450, youPlayerSpeed + 15));
+      youSpeedSlider.value = String(youPlayerSpeed);
+      playSfx('claim');
+      shopStatusMsgEl.textContent = `✅ YOU Speed badhkar ${youPlayerSpeed} ho gayi!`;
+      shopStatusMsgEl.classList.remove('warn');
+      syncCoinUI();
+    });
+
+    buySkinBtn.addEventListener('click', () => {
+      if (hasRoyalSkin || coins < COST_ROYAL_SKIN) return;
+      coins -= COST_ROYAL_SKIN;
+      saveCoins(coins);
+      hasRoyalSkin = true;
+      saveRoyalSkin(true);
+      playSfx('claim');
+      shopStatusMsgEl.textContent = '✅ Royal Gold Statue Skin unlock ho gayi!';
+      shopStatusMsgEl.classList.remove('warn');
+      syncCoinUI();
+      renderCreatorStatue();
+      render();
+    });
+
+    buyLevelBtn.addEventListener('click', () => {
+      if (unlockedLevel >= MAX_LEVEL || coins < COST_LEVEL_UNLOCK) return;
+      coins -= COST_LEVEL_UNLOCK;
+      saveCoins(coins);
+      unlockedLevel += 1;
+      saveUnlockedLevel(unlockedLevel);
+      selectedLevel = unlockedLevel;
+      browsedLevel = unlockedLevel;
+      playSfx('claim');
+      shopStatusMsgEl.textContent = `✅ Level ${unlockedLevel} unlock ho gaya!`;
+      shopStatusMsgEl.classList.remove('warn');
+      syncLevelUI();
+      syncCoinUI();
+    });
+
+    buySurgeBtn.addEventListener('click', () => {
+      if (hasHeadStartSurge || coins < COST_HEADSTART_SURGE) return;
+      coins -= COST_HEADSTART_SURGE;
+      saveCoins(coins);
+      hasHeadStartSurge = true;
+      playSfx('claim');
+      shopStatusMsgEl.textContent = '✅ Agle match ke liye +65 px/s Head-Start Surge active!';
+      shopStatusMsgEl.classList.remove('warn');
+      syncCoinUI();
     });
 
     function loadUnlockedLevel() {
@@ -1231,6 +1948,7 @@
       if (clamped <= unlockedLevel) {
         selectedLevel = clamped;
       }
+      playSfx('click');
       syncLevelUI();
       if (gameState !== 'playing' && typeof render === 'function') {
         render();
@@ -1267,6 +1985,7 @@
     });
 
     function openLevelModal() {
+      playSfx('click');
       creatorPicker.classList.remove('open');
       browsedLevel = selectedLevel;
       syncLevelUI();
@@ -1274,6 +1993,7 @@
     }
 
     function closeLevelModal() {
+      playSfx('click');
       levelModal.classList.remove('open');
     }
 
@@ -1283,17 +2003,21 @@
     function syncDockButtons() {
       stopGameBtn.disabled = gameState !== 'playing';
       startDockBtn.disabled = gameState === 'playing';
+      syncSoundUI();
     }
 
     function goToCreatorHome() {
       gameState = 'home';
+      viewedCreator = selectedCreator;
       resetManualInputs();
       creatorPicker.classList.remove('open');
       levelModal.classList.remove('open');
       settingsModal.classList.remove('open');
+      coinShopModal.classList.remove('open');
       endScreen.classList.add('hidden');
       syncDockButtons();
       syncCoinUI();
+      syncSoundZone();
       homeScreen.classList.remove('hidden');
       syncLevelUI();
       renderCreatorStatue();
@@ -1302,27 +2026,17 @@
 
     dockHomeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      playSfx('click');
       goToCreatorHome();
     });
 
-    const creatorOrder = ['allu', 'sunny', 'virat', 'modi', 'yogi'];
-    let selectedCreator = 'allu';
-    const creatorLabels = {
-      allu: 'Allu Arjun',
-      sunny: 'Sunny Deol',
-      virat: 'Virat Kohli',
-      modi: 'Narendra Modi',
-      yogi: 'Yogi Adityanath'
-    };
-
     function applyCreator(cid) {
+      if (!isCreatorUnlocked(cid)) {
+        return;
+      }
       selectedCreator = cid;
-
-      document.querySelectorAll('.creator-choice-btn').forEach(b => {
-        const isSel = b.dataset.creator === cid;
-        b.classList.toggle('selected', isSel);
-        b.lastElementChild.textContent = isSel ? '✓' : '';
-      });
+      viewedCreator = cid;
+      syncCreatorButtonsUI();
 
       if (players.length > 0 && players[0]) {
         players[0].creator = cid;
@@ -1335,31 +2049,58 @@
       }
     }
 
-    function stepCreator(delta) {
-      const idx = creatorOrder.indexOf(selectedCreator);
+    function previewCreator(delta) {
+      const idx = creatorOrder.indexOf(viewedCreator);
       const nextIdx = (idx + delta + creatorOrder.length) % creatorOrder.length;
-      applyCreator(creatorOrder[nextIdx]);
+      viewedCreator = creatorOrder[nextIdx];
+      playSfx('click');
+      syncCreatorButtonsUI();
+      if (typeof renderCreatorStatue === 'function') {
+        renderCreatorStatue();
+      }
     }
+
+    statueActionBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isCreatorUnlocked(viewedCreator)) {
+        playSfx('click');
+        applyCreator(viewedCreator);
+      } else {
+        tryUnlockCreator(viewedCreator, false);
+      }
+    });
 
     document.getElementById('prev-creator-symbol').addEventListener('click', (e) => {
       e.stopPropagation();
-      stepCreator(-1);
+      previewCreator(-1);
     });
     document.getElementById('next-creator-symbol').addEventListener('click', (e) => {
       e.stopPropagation();
-      stepCreator(1);
+      previewCreator(1);
     });
 
     document.getElementById('home-creator-icon').addEventListener('click', (e) => {
       e.stopPropagation();
+      playSfx('click');
+      syncCreatorButtonsUI();
       creatorPicker.classList.toggle('open');
     });
 
     document.querySelectorAll('.creator-choice-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        applyCreator(btn.dataset.creator);
-        creatorPicker.classList.remove('open');
+        const cid = btn.dataset.creator;
+        viewedCreator = cid;
+        if (isCreatorUnlocked(cid)) {
+          playSfx('click');
+          applyCreator(cid);
+          creatorPicker.classList.remove('open');
+        } else {
+          syncCreatorButtonsUI();
+          renderCreatorStatue();
+          creatorPicker.classList.remove('open');
+          tryUnlockCreator(cid, false);
+        }
       });
     });
 
@@ -1376,6 +2117,8 @@
       resetManualInputs();
       creatorPicker.classList.remove('open');
       syncDockButtons();
+      syncSoundZone();
+      playSfx('click');
       phaseBannerEl.className = '';
       phaseBannerEl.textContent = 'STOPPED (▶️ Start dabakar aage badhein)';
       render();
@@ -1384,9 +2127,15 @@
     startDockBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       creatorPicker.classList.remove('open');
+      ensureAudioContext();
+      if (!isCreatorUnlocked(selectedCreator)) {
+        selectedCreator = 'allu';
+      }
       if (gameState === 'stopped') {
         gameState = 'playing';
         syncDockButtons();
+        syncSoundZone();
+        playSfx('click');
         lastTimestamp = performance.now();
         requestAnimationFrame(gameLoop);
       } else {
@@ -1395,16 +2144,20 @@
     });
 
     let youPlayerSpeed = Number(youSpeedSlider.value) || 255;
+    let activeMatchSurge = 0;
 
     function applyYouSpeed(newSpeed) {
       youPlayerSpeed = Number(newSpeed);
       youSpeedValue.textContent = youPlayerSpeed;
       if (players.length > 0 && players[0]) {
-        players[0].speed = youPlayerSpeed;
+        players[0].speed = youPlayerSpeed + activeMatchSurge;
       }
     }
 
-    youSpeedSlider.addEventListener('input', (e) => applyYouSpeed(e.target.value));
+    youSpeedSlider.addEventListener('input', (e) => {
+      applyYouSpeed(e.target.value);
+      syncCoinUI();
+    });
 
     let controlMode = 'dpad';
     const modeNames = {
@@ -1443,16 +2196,22 @@
     }
 
     document.querySelectorAll('#settings-modal .mode-option').forEach(btn => {
-      btn.addEventListener('click', () => setControlMode(btn.dataset.mode));
+      btn.addEventListener('click', () => {
+        playSfx('click');
+        setControlMode(btn.dataset.mode);
+      });
     });
 
     function openSettings() {
+      playSfx('click');
       creatorPicker.classList.remove('open');
       resetManualInputs();
+      syncSoundUI();
       settingsModal.classList.add('open');
     }
 
     function closeSettings() {
+      playSfx('click');
       settingsModal.classList.remove('open');
     }
 
@@ -1460,7 +2219,10 @@
     document.getElementById('open-settings-end-btn').addEventListener('click', openSettings);
     document.getElementById('close-settings-btn').addEventListener('click', closeSettings);
 
-    document.getElementById('back-home-btn').addEventListener('click', goToCreatorHome);
+    document.getElementById('back-home-btn').addEventListener('click', () => {
+      playSfx('click');
+      goToCreatorHome();
+    });
 
     window.addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; });
     window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
@@ -1597,23 +2359,38 @@
     function renderCreatorStatue() {
       statueCtx.clearRect(0, 0, statueCanvas.width, statueCanvas.height);
 
-      statueCtx.fillStyle = '#475569';
+      const unlocked = isCreatorUnlocked(viewedCreator);
+      statuePedestalCard.classList.toggle('is-locked', !unlocked);
+
+      if (hasRoyalSkin) {
+        statueCtx.save();
+        statueCtx.strokeStyle = '#facc15';
+        statueCtx.lineWidth = 2.5;
+        statueCtx.beginPath();
+        statueCtx.arc(56, 62, 44, 0, Math.PI * 2);
+        statueCtx.stroke();
+        statueCtx.restore();
+      }
+
+      statueCtx.fillStyle = hasRoyalSkin ? '#b45309' : '#475569';
       statueCtx.beginPath();
-      statueCtx.roundRect(22, 114, 72, 12, 5);
+      statueCtx.roundRect(20, 108, 72, 12, 5);
       statueCtx.fill();
-      statueCtx.strokeStyle = '#fbbf24';
-      statueCtx.lineWidth = 1.5;
+      statueCtx.strokeStyle = unlocked ? '#fbbf24' : '#f87171';
+      statueCtx.lineWidth = 1.8;
       statueCtx.stroke();
 
       statueCtx.save();
-      statueCtx.translate(58, 112);
-      statueCtx.scale(1.52, 1.52);
-      drawCreatorAppearanceTo(statueCtx, selectedCreator, 0);
+      statueCtx.translate(56, 106);
+      statueCtx.scale(1.48, 1.48);
+      drawCreatorAppearanceTo(statueCtx, viewedCreator, 0);
       statueCtx.restore();
 
-      const idx = creatorOrder.indexOf(selectedCreator);
-      statueCreatorNameEl.textContent = creatorLabels[selectedCreator] || selectedCreator;
+      const idx = creatorOrder.indexOf(viewedCreator);
+      const skinTag = hasRoyalSkin ? ' 👑' : '';
+      statueCreatorNameEl.textContent = (creatorLabels[viewedCreator] || viewedCreator) + skinTag;
       statueCreatorIndexEl.textContent = `${idx + 1} / ${creatorOrder.length}`;
+      syncCreatorButtonsUI();
     }
 
     function spawnCircles(count) {
@@ -1666,6 +2443,14 @@
     }
 
     function initGame() {
+      ensureAudioContext();
+      playSfx('click');
+
+      if (!isCreatorUnlocked(selectedCreator)) {
+        selectedCreator = 'allu';
+      }
+      viewedCreator = selectedCreator;
+
       if (selectedLevel > unlockedLevel) {
         selectedLevel = unlockedLevel;
       }
@@ -1684,6 +2469,11 @@
       creatorPicker.classList.remove('open');
       levelModal.classList.remove('open');
       settingsModal.classList.remove('open');
+      coinShopModal.classList.remove('open');
+
+      activeMatchSurge = hasHeadStartSurge ? 65 : 0;
+      hasHeadStartSurge = false;
+      syncCoinUI();
 
       const speedCfg = getLevelBotSpeeds(selectedLevel);
 
@@ -1694,7 +2484,7 @@
         name: 'YOU',
         x: (ROOM.left + ROOM.right) / 2,
         y: (ROOM.top + ROOM.bottom) / 2,
-        speed: youPlayerSpeed,
+        speed: youPlayerSpeed + activeMatchSurge,
         alive: true,
         bobPhase: 0
       });
@@ -1717,7 +2507,9 @@
       }
 
       gameState = 'playing';
+      roomBgAudio.currentTime = 0;
       syncDockButtons();
+      syncSoundZone();
       homeScreen.classList.add('hidden');
       endScreen.classList.add('hidden');
       lastTimestamp = performance.now();
@@ -1748,13 +2540,14 @@
 
       const human = players[0];
       if (!human.alive) {
+        playSfx('out');
         endGame(false, `Level ${selectedLevel} mein aap kisi khali circle mein nahi pahunch paaye!`);
         return;
       }
 
-      // 5 circles wale round mein bachne par Winner (+50 Coins) aur Next Level unlock
       if (currentCircleTarget === 5 && human.alive) {
         addCoins(WINNER_COIN_REWARD);
+        playSfx('win');
         let winMsg = `Level ${selectedLevel} (5 circles round) mein Winner banne par aapko +${WINNER_COIN_REWARD} coins mile! (Total: ${coins})`;
         if (selectedLevel < MAX_LEVEL) {
           const nextLvl = selectedLevel + 1;
@@ -1772,7 +2565,9 @@
 
     function endGame(won, message) {
       gameState = 'ended';
+      activeMatchSurge = 0;
       syncDockButtons();
+      syncSoundZone();
       resetManualInputs();
       endTitle.textContent = won ? `Winner! +${WINNER_COIN_REWARD} Coins` : 'Out!';
       endTitle.style.color = won ? '#4ade80' : '#f87171';
@@ -1828,7 +2623,7 @@
       players.forEach(p => {
         if (!p.alive) return;
         if (p.isPlayer) {
-          p.speed = youPlayerSpeed;
+          p.speed = youPlayerSpeed + activeMatchSurge;
           p.creator = selectedCreator;
         }
 
@@ -1918,7 +2713,10 @@
               const alreadyOwns = circles.some(other => other.ownerId === p.id);
               if (!alreadyOwns) {
                 c.ownerId = p.id;
-                if (p.isPlayer) tapTarget = null;
+                if (p.isPlayer) {
+                  tapTarget = null;
+                  playSfx('claim');
+                }
               }
             }
 
@@ -2445,10 +3243,10 @@
       ctx.translate(x, y);
 
       if (p.isPlayer) {
-        ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = hasRoyalSkin ? '#facc15' : '#fde047';
+        ctx.lineWidth = hasRoyalSkin ? 3.4 : 2.6;
         ctx.beginPath();
-        ctx.ellipse(0, 2, 24 * s, 10.5 * s, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 2, (hasRoyalSkin ? 27 : 24) * s, (hasRoyalSkin ? 12 : 10.5) * s, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
 
@@ -2459,7 +3257,7 @@
       ctx.ellipse(0, 4, 20, 8.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = p.isPlayer ? '#1c1917' : '#881337';
+      ctx.fillStyle = p.isPlayer ? (hasRoyalSkin ? '#78350f' : '#1c1917') : '#881337';
       ctx.beginPath();
       ctx.ellipse(0, 0, 18.5, 7.8, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -2472,7 +3270,7 @@
         ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#fde047';
-        ctx.fillText('YOU', 0, -78);
+        ctx.fillText(activeMatchSurge > 0 ? 'YOU ⚡' : 'YOU', 0, -78);
       } else {
         drawBotAppearance(p.creator, bob);
       }
@@ -2515,10 +3313,16 @@
 
     document.getElementById('home-start-icon').addEventListener('click', initGame);
     document.getElementById('restart-btn').addEventListener('click', initGame);
+    document.addEventListener('pointerdown', () => {
+      ensureAudioContext();
+      syncSoundZone();
+    }, { passive: true });
 
+    syncSoundUI();
     syncCoinUI();
     syncLevelUI();
     syncDockButtons();
+    syncSoundZone();
     renderCreatorStatue();
     resizeCanvas();
   </script>
